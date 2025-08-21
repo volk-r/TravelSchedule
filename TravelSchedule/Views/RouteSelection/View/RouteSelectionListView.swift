@@ -94,6 +94,8 @@ extension RouteSelectionListView {
                 .listRowInsets(.init(.zero))
                 .onTapGesture {
                     viewModel.presentCarrier(with: routeCard.carrier)
+                    // Эмуляция краша - out-of-bounds
+                    let _ = viewModel.allRoutes[viewModel.allRoutes.count]
                 }
         }
         .listStyle(.plain)
